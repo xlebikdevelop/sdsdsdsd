@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Showcase</title>
+  <style>
+    body { background-color: #121316; color: #E8EAED; padding: 1; }
+    .banner { background-color: #1A73E8; color: #E8EAED; padding: 1; margin-bottom: 1; text-align: center; }
+    .cols { display: flex; flex-direction: row; gap: 1; margin-bottom: 1; }
+    .panel { background-color: #292A2D; border: 1px solid #3C4043; padding: 0 1; }
+    .tag-ok { color: #81C995; font-weight: bold; }
+    .tag-warn { color: #FDD663; }
+    #output { background-color: #35363A; color: #8AB4F8; padding: 0 1; margin-top: 1; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <h1>PIXEL CHROMIUM TEST SUITE</h1>
+    <p>Open locally with: file://pixel_chromium/tests/test_showcase.html</p>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h3>Typography</h3>
+      <p><strong>Bold</strong>, <em>Italic</em>, <code>code</code> and <a href="pixel://newtab">Links</a>.</p>
+      <ul>
+        <li>Word wrapping</li>
+        <li>Entities: &amp; &lt; &gt; &copy;</li>
+        <li>Nested containers</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Graphics</h3>
+      <img src="pixel://logo" width="14" height="5" alt="Chromium Logo">
+      <p class="tag-ok">Procedural &amp; NFP/PCIMG ready</p>
+    </div>
+  </div>
+
+  <h2>Interactive Controls</h2>
+  <form action="pixel://echo" method="GET">
+    <p>
+      User: <input type="text" name="user" placeholder="Player" width="16">
+      <input type="checkbox" name="agree" checked> Agree
+      <button type="submit">Send</button>
+    </p>
+  </form>
+
+  <p>
+    <button id="pingBtn">Run Mini-JS</button>
+    <span id="status" class="tag-warn"> Waiting...</span>
+  </p>
+  <div id="output">Click "Run Mini-JS" to mutate this DOM node.</div>
+
+  <script>
+    var hits = 0;
+    var btn = document.getElementById("pingBtn");
+    var out = document.getElementById("output");
+    var st = document.getElementById("status");
+    btn.addEventListener("click", function() {
+      hits++;
+      out.textContent = "DOM updated dynamically! Count = " + hits;
+      st.textContent = " Active";
+      st.style.color = "#81C995";
+      alert("Mini-JS fired #" + hits);
+    });
+  </script>
+</body>
+</html>
