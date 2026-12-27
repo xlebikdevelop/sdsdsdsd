@@ -57,7 +57,12 @@ end
 
 -- Parse a CSS color value to a CC color index (or "transparent" / nil)
 function css.parseColor(val, palette)
-    if not val then return nil end
+    if val == nil then return nil end
+    if type(val) == "number" then
+        if palette and palette[val] then return val end
+        return nil
+    end
+    if type(val) ~= "string" then return nil end
     val = val:match("^%s*(.-)%s*$"):lower()
     if val == "" or val == "inherit" then return nil end
     if val == "transparent" or val == "none" then return "transparent" end
